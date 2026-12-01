@@ -1,0 +1,123 @@
+.products {
+  padding: 72px 6%;
+  /* background: #fff; */
+}
+
+.products-heading {
+  max-width: 650px;
+  margin: 0 auto 36px;
+  text-align: center;
+  margin-bottom: 100px;
+}
+
+.products-eyebrow {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.products-heading h2 {
+  margin: 0 0 12px;
+  color: var(--text-soft);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.products-heading > p:last-child {
+  color: var(--text-soft);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.product-card {
+  overflow: hidden;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  /* background: #fff; */
+  box-shadow: 0 6px 20px rgb(0 0 0 / 7%);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgb(0 0 0 / 12%);
+}
+
+.product-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #f3f3f3;
+}
+
+.product-info {
+  padding: 16px;
+}
+
+.product-info h3 {
+  margin: 0 0 14px;
+  color: #252525;
+  font-size: 1.05rem;
+}
+
+.c-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(105, 185, 156, 0.08);
+  border: 1px solid rgba(105, 185, 156, 0.3);
+  color: #d5d9df;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.c-wa:hover {
+  background: #69b99c;
+  border-color: #69b99c;
+  color: #0a0f14;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(105, 185, 156, 0.25);
+}
+
+.c-wa .wa {
+  width: 18px;
+  height: 18px;
+  display: block;
+  filter: brightness(0) invert(1);
+  transition: filter 0.25s ease;
+}
+
+.c-wa:hover .wa {
+  filter: brightness(0) saturate(100%) invert(6%) sepia(12%) saturate(1000%)
+    hue-rotate(160deg);
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .c-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    padding: 20px 6%;
+  }
+
+  .c-wa {
+    font-size: 12px;
+    padding: 8px 14px;
+  }
+}

@@ -1,0 +1,172 @@
+/* ---------- NAVBAR ---------- */
+.navbar {
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  transition:
+    background var(--transition),
+    border var(--transition);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.logo i {
+  font-size: 1.8rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-soft);
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.theme-toggle {
+  background: var(--toggle-bg);
+  border: none;
+  border-radius: 40px;
+  width: 64px;
+  height: 32px;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  position: relative;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle .toggle-icon {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.toggle-knob {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background: var(--toggle-knob);
+  border-radius: 50%;
+  top: 3px;
+  left: 3px;
+  transition:
+    transform var(--transition),
+    background var(--transition);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  z-index: 1;
+}
+
+body.dark .toggle-knob {
+  transform: translateX(32px);
+}
+
+/* ===== BASE — WAJIB di luar media query ===== */
+.menu-toggle {
+  display: none; /* hidden di desktop */
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  width: 40px;
+  height: 40px;
+  color: var(--toggle-knob); /* sesuaikan dengan tema */
+  position: relative;
+  z-index: 22;
+}
+
+/* Garis hamburger */
+.menu-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: currentColor; /* ikut warna .menu-toggle */
+  margin: 5px auto;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+  border-radius: 2px;
+}
+
+/* State aktif → X */
+.menu-toggle.is-active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.menu-toggle.is-active span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.is-active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.nav-container {
+  position: relative;
+  /* JANGAN pakai overflow:hidden di sini */
+}
+
+@media screen and (max-width: 768px) {
+  .menu-toggle {
+    display: block; /* munculkan di mobile */
+  }
+
+  .nav-container .nav-links {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 21;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--nav-bg, #1a1a1a);
+    border: 1px solid var(--border, #333);
+    border-radius: 0.75rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0.25s;
+  }
+
+  .nav-container .nav-links.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}

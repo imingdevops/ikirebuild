@@ -1,0 +1,82 @@
+/* ---------- FOOTER ---------- */
+.site-footer {
+  margin-top: 60px;
+  background: linear-gradient(180deg, #10161e 0%, #0a0f14 100%);
+  color: #d5d9df;
+  font-size: 14px;
+  border-top: 1px solid rgba(105, 185, 156, 0.15);
+}
+
+.footer-bottom {
+  min-height: 64px;
+  padding: 16px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #aeb5be;
+  font-size: 13px;
+}
+
+.copyright {
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+.brand {
+  color: #69b99c;
+  font-weight: 600;
+}
+
+/* WhatsApp button - pill style */
+.footer-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(105, 185, 156, 0.08);
+  border: 1px solid rgba(105, 185, 156, 0.3);
+  color: #d5d9df;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.footer-wa:hover {
+  background: #69b99c;
+  border-color: #69b99c;
+  color: #0a0f14;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(105, 185, 156, 0.25);
+}
+
+.footer-wa .wa {
+  width: 18px;
+  height: 18px;
+  display: block;
+  filter: brightness(0) invert(1);
+  transition: filter 0.25s ease;
+}
+
+.footer-wa:hover .wa {
+  filter: brightness(0) saturate(100%) invert(6%) sepia(12%) saturate(1000%)
+    hue-rotate(160deg);
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    padding: 20px 6%;
+  }
+
+  .footer-wa {
+    font-size: 12px;
+    padding: 8px 14px;
+  }
+}

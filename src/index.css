@@ -1,0 +1,53 @@
+/* ---------- CSS VARIABLES ---------- */
+:root {
+  --bg: #12181f;
+  --surface: #1e2933;
+  --text: #ecf1f7;
+  --text-soft: #b0c1d4;
+  --border: #2e3c4a;
+  --accent: #40916c;
+  --accent-hover: #52b788;
+  --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+  --nav-bg: rgba(18, 24, 31, 0.9);
+  --footer-bg: #0f151c;
+  --toggle-bg: #2e3c4a;
+  --toggle-knob: #ecf1f7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    system-ui,
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  transition:
+    background var(--transition),
+    color var(--transition);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
